@@ -397,7 +397,7 @@ export default function About() {
 
                 <div className="space-y-4 text-slate-500 text-base leading-relaxed font-normal">
                   <p>
-                    Established on March 15, 2018, TechLite Groups began with a small workshop and a vision to build a trusted name in the local technology industry. What started as a modest business has gradually grown through years of dedication, hands-on experience, and a commitment to doing things right.
+                    Established on March 15, 2015, TechLite Groups began with a small workshop and a vision to build a trusted name in the local technology industry. What started as a modest business has gradually grown through years of dedication, hands-on experience, and a commitment to doing things right.
                   </p>
                   <p>
                     Over the years, we've built lasting relationships with customers who have continued to place their trust in us. Much of our growth has come through customer recommendations, repeat visits, and the reputation we've earned through consistent work.
