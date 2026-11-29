@@ -160,57 +160,44 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {servicesData.map((svc) => (
-              <div
-                key={svc.id}
-                className="group border border-slate-200 bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  {/* Image Frame */}
-                  <div className="w-full h-48 bg-slate-100 mb-6 overflow-hidden rounded-xl border border-slate-100 relative">
-                    <img
-                      src={svc.imageUrl}
-                      alt={svc.title}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="bg-white/90 backdrop-blur-sm text-slate-800 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow-sm">
-                        {svc.category}
-                      </span>
-                    </div>
-                  </div>
+              <div key={svc.id} className="border border-slate-200 bg-white p-6 rounded shadow-sm hover:shadow-md transition flex flex-col">
 
-                  {/* Category & Title */}
-                  <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-[#066291] transition-colors">
-                    {svc.title}
-                  </h3>
+                {/* Category & Title */}
+                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{svc.category}</span>
+                <Link to={`/services/${svc.slug}`} className="hover:text-[#066291] transition-colors">
+                  <h3 className="text-xl font-semibold text-slate-900 mt-1 mb-4">{svc.title}</h3>
+                </Link>
 
-                  {/* Description */}
-                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                    {svc.desc}
-                  </p>
+                {/* Image Frame */}
+                <Link to={`/services/${svc.slug}`} className="w-full h-44 bg-slate-100 mb-4 overflow-hidden border border-slate-100 block group">
+                  <img src={svc.imageUrl} alt={svc.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                </Link>
 
-                  {/* Tags List */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
+                {/* Description */}
+                <p className="text-base text-slate-600 leading-relaxed flex-grow">
+                  {svc.desc}
+                </p>
+
+                {/* Tags + Learn More Button */}
+                <div className="mt-6">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {svc.tags.map((tag, tIdx) => (
                       <span
                         key={tIdx}
-                        className="text-[10px] bg-slate-50 text-slate-500 font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-slate-100"
+                        className="bg-slate-100 text-slate-500 text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                </div>
 
-                {/* Learn More Action */}
-                <div className="pt-4 border-t border-slate-50">
                   <Link
                     to={`/services/${svc.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#066291] hover:text-[#044e74] transition-colors"
                   >
-                    Learn More & Details <ArrowRight className="w-4 h-4" />
+                    Learn More <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -222,9 +209,9 @@ export default function Services() {
         <section id="service-finder" className="bg-slate-50/50 py-20 border-y border-slate-100 ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] w-screen">
           <div className="content-container space-y-16">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Service Finder</span>
-              </div>
+
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Service Finder</span>
+
               <h2 className="text-3xl font-bold text-slate-900 tracking-tight">What's Your Current Situation?</h2>
               <p className="text-slate-500 text-sm leading-relaxed">
                 Skip the technical jargon. Select your current issue from the options below, and we'll point you to the service you need.
@@ -264,9 +251,9 @@ export default function Services() {
         {/* 4. GENERAL SERVICE FAQ */}
         <section className="max-w-3xl mx-auto px-6 py-20 space-y-12">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Help & FAQ</span>
-            </div>
+
+            <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Help & FAQ</span>
+
             <h2 className="text-3xl font-bold text-slate-900 tracking-tight">General Services FAQ</h2>
             <p className="text-slate-500 text-sm leading-relaxed">
               Have questions about repair timelines, site visits, or diagnostic estimates? Find answers below.

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowRight, Download, Cpu, PhoneCall, Quote, ChevronLeft, ChevronRight, Search, FileText, CheckCircle2, Wrench, Phone, Camera, Monitor, Briefcase } from 'lucide-react';
+import { ArrowRight, Download, Cpu, PhoneCall, Quote, ChevronLeft, ChevronRight, ChevronDown, Search, FileText, CheckCircle2, Wrench, Phone, Camera, Monitor, Briefcase, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 // 1. IMPORT YOUR DATA HERE
@@ -173,22 +173,45 @@ export default function Home() {
       heightClass: 'h-35'
     }
   ];
-  const serviceTags = [
-    "Laptop/Cpu Repair & servicing",
-    "CCTV installation & Maintenance",
-    "Hardware Upgrades (SSD,HDD,Ram)",
-    "Router setup & wiring",
+  const serviceQuickLinks = [
+    "Laptop & Computer Repair",
     "Printer Repair & Maintenance",
+    "CCTV Installation & Servicing",
+    "Hardware & SSD Upgrades",
+    "Router Setup & Networking",
     "Custom PC Building",
-    "Product Sales",
-    "Data Recovery & Software Downloads"
+    "Data Recovery & Software",
+    "IT & Tech Products",
+    "Drivers & Downloads"
   ];
 
-  const handleServiceTagClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    document.getElementById('home-services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const homeFaqs = [
+    {
+      question: "Where can I get reliable computer and laptop repair in Hetauda?",
+      answer: "You can visit TechLite Groups at School Road, Hetauda-4. We diagnose and repair laptops and desktops from Dell, HP, Lenovo, Acer, Asus, and Apple—including screen replacements, battery and keyboard fixes, fan servicing, and motherboard troubleshooting."
+    },
+    {
+      question: "Do you provide CCTV camera installation and maintenance in Hetauda?",
+      answer: "Yes, we install high-definition CCTV camera systems for homes, shops, offices, and warehouses across Hetauda and Makwanpur. Every setup includes night-vision cameras, DVR/NVR recorders, clean cabling, and mobile app configuration for remote viewing."
+    },
+    {
+      question: "Can you help speed up my slow computer or laptop?",
+      answer: "Yes. Upgrading to a Solid-State Drive (SSD) and adding RAM can make most older laptops and desktops dramatically faster. We clone your existing system and files safely with zero data loss, and standard upgrades are usually completed the same day."
+    },
+    {
+      question: "What networking and router setup services do you offer in Hetauda?",
+      answer: "We handle complete home and office networking, including Wi-Fi router setup, range extenders, structured LAN cabling, and mesh systems to eliminate dead zones in multi-story homes and offices."
+    },
+    {
+      question: "Do your technicians visit on-site for office IT support?",
+      answer: "Yes. Our technicians provide on-site visits across Hetauda and nearby areas for office networks, CCTV cabling, printer maintenance, and multi-computer setups."
+    }
+  ];
 
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const toggleFaq = (idx: number) => {
+    setOpenFaq(openFaq === idx ? null : idx);
+  };
 
   const testimonials = [
     {
@@ -224,7 +247,7 @@ export default function Home() {
       setActiveTestimonialIdx((prevIdx) => (prevIdx + 1) % testimonials.length);
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [testimonials.length]);
 
   const handlePrevTestimonial = () => {
     setActiveTestimonialIdx((prevIdx) => (prevIdx - 1 + testimonials.length) % testimonials.length);
@@ -237,16 +260,105 @@ export default function Home() {
   // Duplicate brands for a seamless marquee effect
   const extendedBrands = [...brands, ...brands, ...brands, ...brands, ...brands];
 
+  const homeSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://techlite.com.np/#website",
+        "url": "https://techlite.com.np/",
+        "name": "TechLite Groups",
+        "description": "Computer Repair, CCTV Installation & IT Services in Hetauda",
+        "publisher": { "@id": "https://techlite.com.np/#organization" }
+      },
+      {
+        "@type": ["LocalBusiness", "ComputerStore"],
+        "@id": "https://techlite.com.np/#localbusiness",
+        "name": "TechLite Groups",
+        "alternateName": ["Techlite Groups Hetauda", "Techlite IT Services"],
+        "image": "https://techlite.com.np/og-image.png",
+        "logo": "https://techlite.com.np/favicon.png",
+        "telephone": "+977 9801944800",
+        "email": "techlitegroups@gmail.com",
+        "url": "https://techlite.com.np/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "School Road, Hetauda-4",
+          "addressLocality": "Hetauda",
+          "addressRegion": "Makwanpur",
+          "postalCode": "44107",
+          "addressCountry": "NP"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 27.428608,
+          "longitude": 85.032705
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "19:00"
+          }
+        ],
+        "priceRange": "$$",
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Hetauda"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Makwanpur"
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/techlitegroups",
+          "https://www.instagram.com/techlitegroups/",
+          "https://www.tiktok.com/@techlitegroups"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://techlite.com.np/#organization",
+        "name": "TechLite Groups",
+        "url": "https://techlite.com.np/",
+        "logo": "https://techlite.com.np/favicon.png",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+977-9801944800",
+          "contactType": "customer service",
+          "areaServed": "NP",
+          "availableLanguage": ["en", "ne"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://techlite.com.np/#faq",
+        "mainEntity": homeFaqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ]
+  };
+
   return (
     <>
       <SEO
         title="TechLite Groups | Computer Repair, CCTV & IT Services in Hetauda"
-        description="TechLite Group provides computer repair, CCTV installation, networking, printer services, software downloads, and technical support in Hetauda."
+        description="TechLite Groups is Hetauda's trusted IT service center for computer & laptop repair, CCTV installation, router networking, printer service, and data recovery."
         url="https://techlite.com.np/"
+        schema={homeSchema}
       />
       <div className="font-sans text-slate-900">
 
-        <section className="homepage-hero relative w-screen bg-white overflow-hidden pt-30 pb-10 flex items-center ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] bg-[size:40px_40px] bg-[linear-gradient(to_right,rgba(226,232,240,0.4)_1px,transparent_1px),linear-gradient(to_bottom,rgba(226,232,240,0.4)_1px,transparent_1px)] border-b border-slate-200/80">
+        <section className="homepage-hero relative w-screen bg-white overflow-hidden pt-30 pb-15 flex items-center ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] bg-[size:40px_40px] bg-[linear-gradient(to_right,rgba(226,232,240,0.4)_1px,transparent_1px),linear-gradient(to_bottom,rgba(226,232,240,0.4)_1px,transparent_1px)] border-b border-slate-200/80">
 
           {/* Decorative Ambient Soft Radial Glow Vectors */}
           <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-sky-100/40 rounded-full blur-3xl pointer-events-none animate-pulse duration-[6000ms]" />
@@ -260,27 +372,25 @@ export default function Home() {
               {/* Context Badge Pill */}
               <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-sky-50 border border-sky-100 mb-3 transition-colors duration-200">
                 <span className="text-[#066291] text-xs">★</span>
-                <span className="text-xs  font-semibold text-slate-700 tracking-wide">
-                  Serving Businesses, Organizations, Schools & Homes
+                <span className="text-xs font-semibold text-slate-700 tracking-wide">
+                  Serving Businesses, Organizations, Schools &amp; Homes
                 </span>
               </div>
 
               {/* Typography Header Structural Stack */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1] mb-4">
-                Your Trusted <br />
-                <span className="relative inline-block text-[#066291]">
-                  Technology
-                </span> <br />
-                Partner
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-4">
+                Reliable{' '}
+                <span className="text-[#066291]">
+                  Tech Repair,
+                  <br className="hidden lg:inline" /> CCTV &amp; IT
+                </span>{' '}
+                Support
               </h1>
 
               {/* Paragraph Block */}
-              <p className="text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mb-5">
-                Professional computer sales, repair services, networking solutions,
-                CCTV installations, hardware upgrades, data recovery, and
-                complete technical support.
+              <p className="text-[15px] sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-md sm:max-w-lg lg:max-w-[520px] mb-6 text-pretty">
+                Trusted CCTV installations, fast computer &amp; printer repairs, and reliable networking backed by genuine hardware and local support.
               </p>
-
               {/* 1. EXACT THREE-BUTTON CTA CONFIGURATION MATRIX (From Screenshot 2026-06-26 114649.png) */}
               <div className="flex flex-wrap items-center gap-4 w-full mb-6">
                 <Link
@@ -305,17 +415,16 @@ export default function Home() {
                 </a>
               </div>
 
-              {/* 2. CORE SERVICES FLEX TAG CLOUD (From Screenshot 2026-06-26 114649.png) */}
+              {/* 2. CORE SERVICES FLEX TAG CLOUD (Internal Links with Keywords) */}
               <div className="flex flex-wrap gap-2.5 w-full pb-2 border-b border-slate-100">
-                {serviceTags.map((tag, idx) => (
+                {serviceQuickLinks.map((label) => (
                   <a
-                    key={idx}
+                    key={label}
                     href="#home-services"
-                    onClick={handleServiceTagClick}
-                    className="service-tag-link inline-flex items-center gap-2 bg-white border border-slate-200/80 px-4 py-2 rounded-full shadow-sm shadow-slate-100/40"
+                    className="service-tag-link inline-flex items-center gap-2 bg-white border border-slate-200/80 px-4 py-2 rounded-full shadow-sm shadow-slate-100/40 hover:border-[#066291] transition-all"
                   >
                     <ArrowRight className="w-4 h-4 text-[#066291] shrink-0" />
-                    <span className="text-xs font-semibold text-slate-700">{tag}</span>
+                    <span className="text-xs font-semibold text-slate-700">{label}</span>
                   </a>
                 ))}
               </div>
@@ -323,12 +432,12 @@ export default function Home() {
             </div>
 
             {/* RIGHT SUB-ROW: FLOATING HARNESS LAYERED HUDS */}
-            <div className="lg:col-span-6 relative w-full min-h-0 lg:min-h-[450px] flex items-center justify-center mt-4 lg:mt-0 order-1 lg:order-2">
+            <div className="lg:col-span-6 relative w-full min-h-0 lg:min-h-[450px] flex items-center justify-center mt-4 lg:mt-0 lg:translate-y-5 order-1 lg:order-2">
               {/* Primary collage image container */}
               <div className="w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-100 bg-slate-50 relative z-20 group">
                 <img
                   src={collageImg}
-                  alt="Techlite Services Collage"
+                  alt="TechLite Groups IT, Computer Repair and CCTV Installation"
                   fetchPriority="high"
                   decoding="async"
                   className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
@@ -349,10 +458,10 @@ export default function Home() {
               Trusted Technology Brands
             </span>
             <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
-              Brands We Work With
+              Brands We Partner With
             </h2>
-            <p className="text-slate-500 text-sm leading-relaxed max-w-2xl mx-auto font-normal">
-              We proudly sell, install and support products from industry-leading technology manufacturers.
+            <p className="text-slate-500 text- leading-relaxed max-w-2xl mx-auto font-normal">
+              We sell, install, and support genuine hardware from trusted global technology brands.
             </p>
           </div>
 
@@ -389,7 +498,7 @@ export default function Home() {
             <div className="rounded-xl overflow-hidden shadow-2xl border border-slate-100 bg-slate-100 h-[400px]">
               <img
                 src={techliteInterior}
-                alt="Hardware Precision"
+                alt="TechLite IT Service Center and Hardware Lab"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover"
@@ -399,12 +508,14 @@ export default function Home() {
             {/* Right Content */}
             <div className="space-y-6">
               <span className="text-[10px] font-bold tracking-widest text-[#066291] uppercase">Who We Are</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Reliable Technology Solutions</h2>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                At Techlite Group, we help customers with computer repairs, software installation, system upgrades, and technical support. Whether you need a home computer fixed or help setting up office systems, our experienced team is ready to assist.
-              </p>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Experience You Can Rely On</h2>
+              <div className="space-y-3 text-slate-600 text-base leading-relaxed">
+                <p>
+                  Techlite Groups is a professional technology and IT solutions provider specializing in reliable, fast, and secure tech repair, CCTV installation, and IT support. We provide customized technical services and genuine hardware designed to help businesses, organizations, schools, and homes keep their systems running smoothly and safely.
+                </p>
+              </div>
               <Link to="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-[#066291] hover:text-[#044e74] transition-colors pt-2">
-                Learn About Us <ArrowRight className="w-4 h-4" />
+                Read More<ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -417,7 +528,10 @@ export default function Home() {
             <div className="flex flex-col md:flex-row justify-between md:items-end gap-4 border-b border-transparent pb-2">
               <div>
                 <span className="text-[10px] uppercase tracking-widest font-bold text-[#066291]">What We Offer</span>
-                <h2 className="text-3xl font-bold tracking-tight mt-1">Expert Utility & Setup</h2>
+                <h2 className="text-3xl font-bold tracking-tight mt-1 md:text-4xl">Repairs, Upgrades &amp; Installations</h2>
+                <p className="text-slate-500 text-base leading-relaxed max-w-2xl mt-2">
+                  Explore our core services—from computer repairs and hardware upgrades to CCTV surveillance and network cabling—tailored for both home and business needs.
+                </p>
               </div>
             </div>
 
@@ -428,15 +542,17 @@ export default function Home() {
 
                   {/* Category & Title */}
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{svc.category}</span>
-                  <h3 className="text-lg font-semibold text-slate-900 mt-1 mb-4">{svc.title}</h3>
+                  <Link to={`/services/${svc.slug}`} className="hover:text-[#066291] transition-colors">
+                    <h3 className="text-xl font-semibold text-slate-900 mt-1 mb-4">{svc.title}</h3>
+                  </Link>
 
                   {/* Image Frame */}
-                  <div className="w-full h-44 bg-slate-100 mb-4 overflow-hidden border border-slate-100">
-                    <img src={svc.imageUrl} alt={svc.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                  </div>
+                  <Link to={`/services/${svc.slug}`} className="w-full h-44 bg-slate-100 mb-4 overflow-hidden border border-slate-100 block group">
+                    <img src={svc.imageUrl} alt={svc.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </Link>
 
                   {/* Description */}
-                  <p className="text-sm text-slate-600 leading-relaxed flex-grow">
+                  <p className="text-base text-slate-600 leading-relaxed flex-grow">
                     {svc.desc}
                   </p>
 
@@ -472,9 +588,9 @@ export default function Home() {
           <div className="content-container space-y-16">
             <div className="text-center max-w-2xl mx-auto space-y-4">
               <span className="text-[10px] font-bold tracking-widest text-[#066291] uppercase">Download Center</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Software & Resource Library</h2>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                We provide essential drivers, utilities, and applications to keep your computer, printer, and CCTV systems running at peak performance.
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Software &amp; Driver Library</h2>
+              <p className="text-slate-600 text-base leading-relaxed">
+                Access verified drivers, utilities, and essential software to keep your computers, printers, and CCTV systems running smoothly.
               </p>
             </div>
 
@@ -490,8 +606,8 @@ export default function Home() {
                     <div className="w-12 h-12 bg-sky-50 rounded-xl flex items-center justify-center group-hover:bg-slate-950 transition-all duration-300">
                       {cat.icon}
                     </div>
-                    <h3 className="font-bold text-slate-900 text-lg group-hover:text-[#066291] transition-colors duration-300">{cat.title}</h3>
-                    <p className="text-slate-500 text-xs leading-relaxed font-normal">
+                    <h3 className="font-bold text-slate-900 text-xl group-hover:text-[#066291] transition-colors duration-300">{cat.title}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed font-normal">
                       {cat.desc}
                     </p>
                   </div>
@@ -511,12 +627,10 @@ export default function Home() {
         <section className="w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] border-b border-slate-200/80 py-16">
           <div className="content-container space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Shop With Us</span>
-              </div>
-              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Technology Products</h2>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                Genuine products from leading global brands, sourced and sold with full warranty support.
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Shop With Us</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Products &amp; Hardware</h2>
+              <p className="text-slate-500 text-base leading-relaxed">
+                Genuine hardware and accessories from leading brands, backed by official warranty support.
               </p>
             </div>
 
@@ -533,8 +647,8 @@ export default function Home() {
                   <img src={prod.img} alt={prod.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
                   <div className="absolute bottom-5 left-5 right-5 text-left text-white">
-                    <h4 className="text-base font-bold tracking-tight mb-0.5">{prod.title}</h4>
-                    <p className="text-[11px] text-slate-300 font-normal">{prod.desc}</p>
+                    <h3 className="text-base font-bold tracking-tight mb-0.5">{prod.title}</h3>
+                    <p className="text-xs text-slate-300 font-normal">{prod.desc}</p>
                   </div>
                 </div>
               ))}
@@ -552,12 +666,12 @@ export default function Home() {
         <section className="bg-slate-50/50 py-20 border-b border-slate-200/80 w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)]">
           <div className="content-container space-y-16">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Simple Process</span>
-              </div>
-              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">How We Work</h2>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                A clear, transparent process so you know exactly what to expect — every step of the way.
+
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Our Process</span>
+
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight ">How We Work</h2>
+              <p className="text-slate-500 text-base leading-relaxed">
+                A clear, transparent process so you know exactly what to expect.
               </p>
             </div>
 
@@ -577,8 +691,8 @@ export default function Home() {
                     </span>
                   </div>
                   <div className="space-y-1.5 px-2">
-                    <h3 className="text-xs font-bold text-slate-900">{step.title}</h3>
-                    <p className="text-[11px] text-slate-500 leading-relaxed font-normal">{step.desc}</p>
+                    <h3 className="text-base font-bold text-slate-900">{step.title}</h3>
+                    <p className="text-sm text-slate-500 leading-relaxed font-normal">{step.desc}</p>
                   </div>
                 </div>
               ))}
@@ -590,12 +704,12 @@ export default function Home() {
         <section className="w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] border-b border-slate-200/80 py-16">
           <div className="content-container space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Our Experts</span>
-              </div>
-              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Meet Our Experts</h2>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                Skilled, certified technicians dedicated to delivering exceptional service and technical excellence.
+
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Our Experts</span>
+
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Meet Our Technical Team</h2>
+              <p className="text-slate-500 text-base leading-relaxed">
+                Skilled, certified technicians dedicated to delivering exceptional service.
               </p>
             </div>
 
@@ -774,14 +888,14 @@ export default function Home() {
                     {/* Meta Matrix Descriptions */}
                     <div className="p-4 space-y-3">
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900 mb-0.5">{member.name}</h3>
+                        <h3 className="text-base font-semibold text-slate-900 mb-0.5">{member.name}</h3>
                         <p className="text-[11px] font-semibold text-[#066291] uppercase tracking-wider">{member.role}</p>
                       </div>
 
                       {/* Skills Grid Tags */}
                       <div className="flex flex-wrap gap-1">
                         {member.tags.map((tag, tIdx) => (
-                          <span key={tIdx} className="whitespace-nowrap text-[9px] bg-slate-50 text-slate-600 font-medium px-2 py-0.5 rounded-md border border-slate-100">
+                          <span key={tIdx} className="whitespace-nowrap text-[10px] bg-slate-50 text-slate-600 font-medium px-2 py-0.5 rounded-md border border-slate-100">
                             {tag}
                           </span>
                         ))}
@@ -808,18 +922,18 @@ export default function Home() {
         <section className="bg-slate-50/50 py-16 border-b border-slate-200/80 w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)]">
           <div className="content-container space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Customer Stories</span>
-              </div>
-              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">What Our Customers Say</h2>
+
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Customers Feedback</span>
+
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Client Feedback</h2>
               <p className="text-slate-500 text-sm leading-relaxed">
-                Real feedback from real clients who trust Techlite Group with their technology needs.
+                Hear from clients who rely on Techlite Groups for their computers, networks, and security systems.
               </p>
             </div>
 
             {/* Testimonial Card Frame Structure */}
             <div className="max-w-3xl mx-auto flex flex-col items-center space-y-8">
-              <div key={activeTestimonialIdx} className="bg-white border border-slate-100 rounded-3xl p-8 md:p-12 shadow-sm relative w-full text-left animate-in fade-in duration-500">
+              <div key={activeTestimonialIdx} className="bg-white border border-slate-100 rounded-3xl  md: p-8 shadow-sm relative w-full text-left animate-in fade-in duration-500">
                 {/* Quote Decorative Markings */}
                 <Quote className="absolute top-8 right-8 w-10 h-10 text-sky-100 rotate-180" />
 
@@ -880,8 +994,59 @@ export default function Home() {
           </div>
         </section>
 
+        {/* 5.5. FREQUENTLY ASKED QUESTIONS */}
+        <section className="py-16 border-b border-slate-200/80 w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)]">
+          <div className="content-container space-y-12">
+            <div className="text-center max-w-2xl mx-auto space-y-3">
 
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">FAQ'S</span>
 
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-slate-500 text-sm leading-relaxed">
+                Quick answers to common questions about our repair services, CCTV setups, networking, and support.
+              </p>
+            </div>
+
+            <div className="max-w-3xl mx-auto space-y-4">
+              {homeFaqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="border border-slate-200 rounded-2xl bg-white overflow-hidden transition-all duration-200 shadow-sm hover:border-[#066291]/30"
+                  >
+                    <button
+                      onClick={() => toggleFaq(idx)}
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-[#066291] transition-colors"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="text-sm md:text-base flex items-center gap-3">
+                        <HelpCircle className="w-5 h-5 text-[#066291] shrink-0" />
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#066291]" : "text-slate-400"
+                          }`}
+                      />
+                    </button>
+                    <div
+                      className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-6 pb-5 pt-2 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                          {faq.answer}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
         {/* 6. CALL TO ACTION BANNER */}
         <section className="content-container py-10">
@@ -889,10 +1054,10 @@ export default function Home() {
 
             <div className="relative z-10 space-y-6 max-w-xl text-left">
               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-                Need Professional Technical Support?
+                Need Expert Tech Support?
               </h2>
               <p className="text-slate-300 text-sm leading-relaxed">
-                Our technicians are available for emergency diagnostics and scheduled infrastructure deployments. Experience the Techlite standard of precision.
+                Our technicians are ready to help with urgent repairs, scheduled maintenance, or new installations. Get in touch for fast, reliable support.
               </p>
               <div className="flex flex-wrap gap-2 pt-3">
                 <a href="tel:9801944800" className="bg-[#066291] hover:bg-[#044e74] text-white font-semibold text-sm px-6 py-4 rounded-full transition-all duration-200 transform hover:-translate-y-0.5 shadow-sm shadow-[#066291]/15">

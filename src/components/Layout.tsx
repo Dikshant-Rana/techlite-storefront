@@ -20,12 +20,13 @@ export default function Layout() {
     const isContactPage = location.pathname.startsWith('/contact');
     const isFullWidth = isHome || isAboutPage || isServicesPage || isProductsPage || isDownloadsPage || isContactPage;
 
-    // Close menus automatically on location change
-    useEffect(() => {
+    const [prevPathname, setPrevPathname] = useState(location.pathname);
+    if (prevPathname !== location.pathname) {
+        setPrevPathname(location.pathname);
         setIsMobileMenuOpen(false);
         setIsMobileServicesOpen(false);
         setIsDesktopServicesOpen(false);
-    }, [location]);
+    }
 
     useEffect(() => {
         const handleOutsideClick = () => {

@@ -94,13 +94,21 @@ export default function Footer() {
           <h4 className="text-white text-xs font-bold uppercase tracking-wider">Contact</h4>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs font-semibold text-white">
-            <a href="tel:+977 9855072916" className="flex items-center gap-3 hover:text-[#066291] transition-colors duration-200">
+            <div className="flex items-center gap-3">
               <Phone className="w-4 h-4 text-[#066291] shrink-0" />
-              <span>+977 98019-44800</span>
-              <span>+977 98019-44803</span>
-            </a>
+              <div className="flex flex-wrap items-center gap-2">
+                <a href="tel:+9779801944800" className="hover:text-[#066291] transition-colors duration-200">+977 98019-44800</a>
+                <span>|</span>
+                <a href="tel:+9779801944803" className="hover:text-[#066291] transition-colors duration-200">+977 98019-44803</a>
+              </div>
+            </div>
 
-            <a href="mailto:techlitegroups@gmail.com" className="flex items-center gap-3 hover:text-[#066291] transition-colors duration-200">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=techlitegroups@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 hover:text-[#066291] transition-colors duration-200"
+            >
               <Mail className="w-4 h-4 text-[#066291] shrink-0" />
               <span>techlitegroups@gmail.com</span>
             </a>

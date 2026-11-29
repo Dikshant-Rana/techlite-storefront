@@ -35,7 +35,7 @@ export interface ServiceItem {
   services: string[];
   features: string[];
   whyChooseUs: string[];
-  process: string[];
+
 
   faqs: {
     question: string;
@@ -107,14 +107,7 @@ export const servicesData: ServiceItem[] = [
       "Quality workmanship backed by careful testing",
       "Friendly customer service before and after repair"
     ],
-    process: [
-      "Bring your device to our store or contact us for assistance.",
-      "Our technicians perform a complete inspection and diagnosis.",
-      "We explain the issue and provide a clear repair quotation.",
-      "After approval, we repair and service your device.",
-      "Every repaired device is thoroughly tested for performance and reliability.",
-      "Your device is cleaned, verified, and returned ready to use."
-    ],
+
     faqs: [
       {
         question: "Which brands do you repair?",
@@ -218,15 +211,7 @@ export const servicesData: ServiceItem[] = [
       "Clear advice on whether an upgrade is worth your money",
       "Local support in Nepal with physical warranty coverage"
     ],
-    process: [
-      "Bring your slow computer to our store for a free speed evaluation.",
-      "We check your system specs and recommend the best upgrade option.",
-      "We provide a clear price for the parts and labor.",
-      "We copy your entire operating system and files to the new drive.",
-      "We physically install the upgrades and clean the internal fans.",
-      "We test the computer's speed and verify all data is intact.",
-      "You test your upgraded, fast computer and take it home."
-    ],
+
     faqs: [
       {
         question: "Will upgrading my drive delete my personal files?",
@@ -318,15 +303,7 @@ export const servicesData: ServiceItem[] = [
       "Affordable pricing on routers, switches, and wiring components",
       "Quick response for home or office internet emergencies"
     ],
-    process: [
-      "Contact us to describe your space or request a site visit.",
-      "We check your layout and recommend the best router and cable points.",
-      "We provide a clear layout plan and cost estimate.",
-      "Our team runs the cables neatly and installs the network hardware.",
-      "We configure the router settings and secure your Wi-Fi network.",
-      "We walk through the property with you to test wireless speeds.",
-      "We show you how to restart the router and manage your password."
-    ],
+  
     faqs: [
       {
         question: "How do I fix Wi-Fi dead zones in my multi-story house?",
@@ -428,15 +405,7 @@ export const servicesData: ServiceItem[] = [
       "Affordable pricing packages for homes and small shops",
       "Reliable repair service when your cameras stop working"
     ],
-    process: [
-      "We discuss your security needs and inspect your building layout.",
-      "We recommend camera types, storage size, and optimal locations.",
-      "We provide a detailed estimate for the cameras, wiring, and installation.",
-      "Our technicians mount the cameras and run the cables neatly.",
-      "We set up the recording box and connect the system to your router.",
-      "We install the viewing app on your phone and configure settings.",
-      "We show you how to view live feeds, playback recordings, and save clips."
-    ],
+
     faqs: [
       {
         question: "Can I view my security cameras on my phone when I am away?",
@@ -540,15 +509,7 @@ export const servicesData: ServiceItem[] = [
       "Flexible component options to fit your exact budget",
       "Free technical advice and component checks"
     ],
-    process: [
-      "Tell us what you want to use the PC for and your budget.",
-      "We send you a list of recommended parts with clear pricing.",
-      "Once you approve, we gather the components from our stock.",
-      "Our technicians assemble the PC carefully with neat wiring.",
-      "We install the operating system, drivers, and run stability tests.",
-      "We invite you to test the computer and check its performance.",
-      "You receive your custom computer along with all original component boxes."
-    ],
+ 
     faqs: [
       {
         question: "Do I need to buy all the parts myself?",
@@ -640,15 +601,7 @@ export const servicesData: ServiceItem[] = [
       "Clear upfront quotes based on data volume and drive condition",
       "Convenient local service with high success rates"
     ],
-    process: [
-      "Bring your drive or laptop to us; stop using it to avoid overwriting files.",
-      "We run scans to see if your lost files are recoverable.",
-      "We tell you what files can be saved and provide a price quote.",
-      "We recover your files and save them to a secure temporary drive.",
-      "If requested, we clean your computer and install fresh Windows/software.",
-      "We show you the list of recovered files to verify.",
-      "We copy the recovered files to your computer or external drive."
-    ],
+
     faqs: [
       {
         question: "Can you recover files from a hard drive that won't turn on?",

@@ -206,7 +206,7 @@ export default function ServiceDetail() {
                 />
               </div>
 
-              
+
             </div>
 
           </div>
@@ -266,9 +266,9 @@ export default function ServiceDetail() {
         {service.technicians && service.technicians.length > 0 && (
           <section className="content-container py-20 border-t border-slate-100 space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Direct Contact</span>
-              </div>
+
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Direct Contact</span>
+
               <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Contact a Technician</h2>
               <p className="text-slate-500 text-sm leading-relaxed">
                 Connect directly with the technical experts assigned to this service for custom inquiries or fast support.
@@ -370,9 +370,9 @@ export default function ServiceDetail() {
         {/* 4. SERVICES INCLUDED */}
         <section className="content-container py-20 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Detailed Scope</span>
-            </div>
+
+            <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Detailed Scope</span>
+
             <h2 className="text-3xl font-bold text-slate-900 tracking-tight">What Exactly We Do</h2>
             <p className="text-slate-500 text-sm leading-relaxed">
               Our comprehensive service checklist covers all aspects of inspection, config setup, and component tuning.
@@ -446,41 +446,15 @@ export default function ServiceDetail() {
           </div>
         </section>
 
-        {/* 6. OUR SERVICE PROCESS */}
-        <section className="content-container py-20 space-y-16">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">How We Work</span>
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Our Service Process</h2>
-            <p className="text-slate-500 text-sm leading-relaxed">
-              A clear, transparent process so you know exactly what to expect — every step of the way.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-6 relative">
-            {service.process.map((step, idx) => (
-              <div key={idx} className="flex flex-col items-center text-center space-y-4 group relative">
-                <div className="w-14 h-14 rounded-full border-2 border-sky-100 bg-white flex items-center justify-center text-[#066291] shadow-sm relative group-hover:border-[#066291] transition-colors duration-300">
-                  <span className="text-sm font-black">{idx + 1}</span>
-                </div>
-                <div className="space-y-1.5 px-2">
-                  <h3 className="text-xs font-bold text-slate-900">Step {idx + 1}</h3>
-                  <p className="text-[11px] text-slate-500 leading-relaxed font-normal">{step}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
 
 
         {/* 7. FREQUENTLY ASKED QUESTIONS */}
         <section className="bg-slate-50/50 py-20 border-y border-slate-100 ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] w-screen">
           <div className="max-w-3xl mx-auto px-6 space-y-12">
             <div className="text-center space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">FAQ</span>
-              </div>
+
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">FAQ</span>
+
               <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Frequently Asked Questions</h2>
               <p className="text-slate-500 text-sm leading-relaxed">
                 Find quick answers to common questions about this service.
@@ -573,7 +547,7 @@ export default function ServiceDetail() {
                   to="/contact"
                   className="bg-[#066291] hover:bg-[#044e74] text-white font-semibold text-sm px-6 py-4 rounded-full transition-all duration-200 transform hover:-translate-y-0.5 shadow-sm shadow-[#066291]/15"
                 >
-                  Contact Us 
+                  Contact Us
                 </Link>
                 <a
                   href="tel:+977-123456789"

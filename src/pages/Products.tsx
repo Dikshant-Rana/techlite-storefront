@@ -62,12 +62,33 @@ export default function Products() {
   };
 
 
+  const productsSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://techlite.com.np/" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://techlite.com.np/products" }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://techlite.com.np/products#webpage",
+        "url": "https://techlite.com.np/products",
+        "name": "Computer Products & IT Accessories in Hetauda",
+        "description": "Browse genuine laptops, desktops, CCTV systems, routers, printers, and computer accessories with official warranty at TechLite Groups in Hetauda."
+      }
+    ]
+  };
+
   return (
     <>
       <SEO
-        title="Products | TechLite Groups"
-        description="Browse quality routers, CCTV cameras, printers, custom PC parts, and computer accessories at TechLite Groups in Hetauda."
+        title="Computer Products & IT Hardware in Hetauda | TechLite Groups"
+        description="Browse genuine laptops, desktops, CCTV systems, routers, printers, and computer accessories with official warranty at TechLite Groups in Hetauda."
         url="https://techlite.com.np/products"
+        schema={productsSchema}
       />
       <div className="font-sans text-slate-900 bg-white overflow-x-hidden">
 
@@ -95,7 +116,7 @@ export default function Products() {
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight leading-[1.1] max-w-2xl">
               Genuine Technology <br />
               <span className="relative inline-block text-[#066291]">
-                Products & Gear
+                Products in Hetauda
               </span>
             </h1>
 
@@ -106,16 +127,11 @@ export default function Products() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#product-catalog"
-                className="bg-[#066291] hover:bg-[#044e74] text-white px-6 py-3.5 rounded-full font-bold text-sm inline-flex items-center gap-2 transition-all duration-200 shadow-md shadow-[#066291]/10 transform hover:-translate-y-0.5"
+                className="bg-[#066291] hover:bg-[#044e74] text-white px-6 py-3.5 rounded-full font-semibold text-sm inline-flex items-center gap-2 transition-all duration-200 shadow-md shadow-[#066291]/10 transform hover:-translate-y-0.5"
               >
                 Browse Catalog <ArrowRight className="w-4 h-4" />
               </a>
-              <a
-                href="#brand-support"
-                className="bg-sky-50/60 hover:bg-sky-50 border border-sky-100 text-[#066291] px-6 py-3.5 rounded-full font-bold text-sm inline-flex items-center gap-2 transition-all duration-200"
-              >
-                Supported Brands
-              </a>
+             
             </div>
           </div>
         </section>
@@ -144,7 +160,7 @@ export default function Products() {
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 ${activeCategory === category
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${activeCategory === category
                     ? "bg-[#066291] text-white shadow-sm"
                     : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
                     }`}
@@ -164,7 +180,7 @@ export default function Products() {
               <p className="text-slate-500 text-sm">Try adjusting your spelling or selecting a different category filter.</p>
               <button
                 onClick={() => { setSearchQuery(""); setActiveCategory("All"); }}
-                className="mt-4 bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-lg text-xs font-bold text-[#066291] transition-colors shadow-sm"
+                className="mt-4 bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-lg text-xs font-bold text-[#066291] transition-colors shadow-sm cursor-pointer"
               >
                 Reset Filters
               </button>

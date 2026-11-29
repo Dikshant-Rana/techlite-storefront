@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 import {
-  Target,
-  Eye,
+
   ShieldCheck,
   Wrench,
-  MessageSquare,
   Package,
   Clock,
   CheckCircle,
@@ -318,12 +316,33 @@ export default function About() {
     }
   ];
 
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://techlite.com.np/" },
+          { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://techlite.com.np/about" }
+        ]
+      },
+      {
+        "@type": "AboutPage",
+        "@id": "https://techlite.com.np/about#webpage",
+        "url": "https://techlite.com.np/about",
+        "name": "About TechLite Groups in Hetauda",
+        "description": "Learn about TechLite Groups in Hetauda, our experienced IT technicians, mission, and reliable computer, laptop repair, networking, and CCTV camera services."
+      }
+    ]
+  };
+
   return (
     <>
       <SEO
-        title="About Us | Techlite Groups"
-        description="Learn about TechLite Groups in Hetauda, our experienced IT technicians, mission, and reliable computer and security camera services."
+        title="About TechLite Groups | IT Specialists & Computer Repair in Hetauda"
+        description="Learn about TechLite Groups in Hetauda, our experienced IT technicians, mission, and reliable computer, laptop repair, networking, and CCTV camera services."
         url="https://techlite.com.np/about"
+        schema={aboutSchema}
       />
       <div className="font-sans text-slate-900 bg-white overflow-x-hidden">
 
@@ -340,9 +359,9 @@ export default function About() {
               <span className="text-[#066291] text-[10px] font-bold tracking-wide uppercase">Company Overview</span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">About Techlite</h1>
+            <h1 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">About TechLite Groups</h1>
             <p className="text-slate-600 text-sm md:text-base leading-relaxed max-w-2xl font-normal">
-              Learn more about Techlite, our experienced team, and our commitment to providing reliable technology solutions for homes and businesses.
+              Get to know the people behind TechLite Groups and how we deliver honest, dependable tech support for homes and businesses.
             </p>
           </div>
         </section>
@@ -351,9 +370,48 @@ export default function About() {
         <section className="w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] border-b border-slate-200/80 py-5 md:py-20 bg-white overflow-x-hidden">
           <div className="content-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-            {/* Left Side: Story Image */}
-            <div className="lg:col-span-5 w-full">
-              <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border border-slate-100 bg-slate-50">
+            {/* Left Side: Narrative */}
+            <div className="lg:col-span-7 text-left space-y-8 order-2 lg:order-1">
+
+              <div>
+                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider block mb-2">Our Narrative</span>
+
+                <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight leading-tight mb-4">
+                  Honest Support Built on Local Trust
+                </h2>
+
+                <div className="space-y-4 text-slate-500 text-base leading-relaxed font-normal">
+                  <p>
+                    Techlite Groups is a professional technology and IT solutions provider specializing in reliable, fast, and secure tech repair, CCTV installation, and IT support. We provide customized technical services and genuine hardware designed to help businesses, organizations, schools, and homes keep their systems running smoothly and safely.
+                  </p>
+                  <p>
+                    From same day computer and printer repairs to complete CCTV security setups, router networking, custom PC building, and data recovery, our team ensures every device and installation is handled with precision, professionalism, and care.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <h3 className="text-2xl md:text-3xl font-bold text-[#066291] tracking-tight leading-tight mb-4">
+                  Our Journey
+                </h3>
+
+                <div className="space-y-4 text-slate-500 text-base leading-relaxed font-normal">
+                  <p>
+                    Established on March 15, 2018, TechLite Groups began with a small workshop and a vision to build a trusted name in the local technology industry. What started as a modest business has gradually grown through years of dedication, hands-on experience, and a commitment to doing things right.
+                  </p>
+                  <p>
+                    Over the years, we've built lasting relationships with customers who have continued to place their trust in us. Much of our growth has come through customer recommendations, repeat visits, and the reputation we've earned through consistent work.
+                  </p>
+                  <p>
+                    Today, we take pride in how far we've come while staying true to the values we started with: integrity, accountability, and a genuine commitment to every customer we serve.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Side: Story Image */}
+            <div className="lg:col-span-5 w-full order-1 lg:order-2">
+              <div className="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden shadow-xl border border-slate-100 bg-slate-50">
                 <img
                   src={techliteabout}
                   alt="Techlite Service Desk Lab"
@@ -362,73 +420,9 @@ export default function About() {
                 <div className="absolute inset-0 bg-slate-900/10" />
               </div>
             </div>
-
-            {/* Right Side: Narrative */}
-            <div className="lg:col-span-7 text-left space-y-6">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Our Narrative</span>
-              </div>
-
-              <h2 className="text-2xl md:text-3.5xl font-bold text-slate-900 tracking-tight leading-tight">
-                Honest Support Built on Local Trust
-              </h2>
-
-              <div className="space-y-4 text-slate-500 text-sm leading-relaxed font-normal">
-                <p>
-                  Techlite Group was established in Nepal with a clear target: to make technology support direct, honest, and accessible to everyone. We noticed that customers frequently encountered confusing technical jargon, inflated prices, and unreliable component repairs. We decided to build a service based on clear descriptions, transparent diagnostic findings, and genuine products.
-                </p>
-                <p>
-                  What started as a small, specialized repair counter has grown step-by-step into a comprehensive technology partner. Today, we handle residential computer repairs, high-speed structured business networking, smart CCTV installations, and hardware supplies for clients across the country.
-                </p>
-                <p>
-                  We have expanded our operations not through aggressive sales ads, but through consistent workmanship and word-of-mouth recommendations. Every device we configure, cable we route, and security camera we align is managed with a commitment to quality and longevity.
-                </p>
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* 3. MISSION & VISION (TWO PREMIUM CARDS) */}
-        <section className="w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] border-b border-slate-200/80 py-20 bg-slate-50/40 overflow-x-hidden">
-          <div className="content-container space-y-12">
-            <div className="text-center max-w-2xl mx-auto space-y-3">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Core Principles</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Our Mission & Vision</h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-              {/* Mission Card */}
-              <div className="bg-white border border-slate-200/80 p-8 md:p-10 rounded-3xl shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between relative overflow-hidden group">
-                <div className="space-y-6">
-                  <div className="w-12 h-12 bg-sky-50 text-[#066291] rounded-2xl flex items-center justify-center border border-sky-100 shadow-sm group-hover:bg-[#066291] group-hover:text-white transition-colors duration-300">
-                    <Target className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-3">
-                    <h3 className="text-xl font-bold text-slate-900">Our Mission</h3>
-                    <p className="text-slate-500 text-xs md:text-sm leading-relaxed font-normal">
-                      To supply genuine technology products and provide dependable technical support that helps everyday users, schools, and offices stay connected, productive, and secure without complex technical barriers.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Vision Card */}
-              <div className="bg-white border border-slate-200/80 p-8 md:p-10 rounded-3xl shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between relative overflow-hidden group">
-                <div className="space-y-6">
-                  <div className="w-12 h-12 bg-slate-950 text-white rounded-2xl flex items-center justify-center shadow-sm group-hover:bg-[#066291] transition-colors duration-300">
-                    <Eye className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-3">
-                    <h3 className="text-xl font-bold text-slate-900">Our Vision</h3>
-                    <p className="text-slate-500 text-xs md:text-sm leading-relaxed font-normal">
-                      To be recognized as one of Nepal's most reliable and trusted technology service providers, known for our technical capability, customer-first service approach, and durable infrastructure setups.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* 8. FOUNDER'S & LEADERSHIP SECTION */}
         <section className="w-screen ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] border-b border-slate-200/80 py-20 bg-slate-50/40 overflow-x-hidden">
@@ -436,14 +430,12 @@ export default function About() {
 
             {/* Header Block */}
             <div className="text-center max-w-3xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-800 text-xs font-semibold rounded-full border border-amber-100">
-                <MessageSquare className="w-3 h-3" /> Co-Founders
-              </div>
+              <span className="text-[10px] font-bold tracking-widest text-[#066291] uppercase">Co-Founders</span>
               <h2 className="text-2xl md:text-3.5xl font-bold text-slate-900 tracking-tight">
                 Our Leadership Team
               </h2>
               <p className="text-slate-500 text-sm leading-relaxed font-normal">
-                Anup Karki and Bikash Adhikari are the co-founders and partners behind TechLite Groups. Driven by a shared passion for technology and innovation, they established the company with a mission to provide dependable IT products, professional services, and customer-centric solutions. Their collaborative leadership continues to guide TechLite Groups toward delivering quality, trust, and long-term value to every client.
+                Anup Karki and Bikash Adhikari lead TechLite Groups with a shared focus on quality hardware, skilled service, and long-term client relationships.
               </p>
             </div>
 
@@ -462,10 +454,7 @@ export default function About() {
                         alt={founder.imageAlt}
                         className="w-full h-full object-cover object-top group-hover:scale-102 transition duration-300"
                       />
-                      <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-3.5 rounded-xl border border-slate-100 shadow-sm text-left">
-                        <p className="font-bold text-sm text-slate-900">{founder.name}</p>
-                        <p className="text-xs text-[#066291] font-semibold mt-0.5">{founder.role}</p>
-                      </div>
+
                     </div>
 
                     {/* Letter Description / Quote */}
@@ -563,7 +552,7 @@ export default function About() {
                   Why Businesses and Customers Choose Us
                 </h2>
                 <p className="text-slate-500 text-base leading-relaxed mb-8 pr-4">
-                  We combine technical expertise with genuine care for our customers. Every job we take is treated as a long-term relationship, not a one-time transaction.
+                  We pair hands-on expertise with genuine care, treating every repair or installation as the start of a lasting relationship.
                 </p>
 
                 {/* Features Grid */}
@@ -624,9 +613,9 @@ export default function About() {
           <div className="content-container space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Expert Technicians</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Meet Our Team</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">The People Behind TechLite</h2>
               <p className="text-slate-500 text-sm leading-relaxed font-normal">
-                The dedicated staff, technicians, and financial experts who coordinate to deliver reliable services.
+                The technicians and support staff who keep your devices, networks, and accounts running smoothly.
               </p>
             </div>
 
@@ -680,7 +669,7 @@ export default function About() {
           <div className="content-container space-y-12">
             <div className="space-y-3">
               <span className="text-[9px] font-black tracking-widest text-[#066291] uppercase">Proven Performance</span>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Our Achievements</h2>
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight">By the Numbers</h2>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-6 gap-y-8 gap-x-4 max-w-5xl mx-auto items-center pt-4">
@@ -710,9 +699,9 @@ export default function About() {
           <div className="content-container space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">How We Work</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Our Core Values</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">What Guides Our Work</h2>
               <p className="text-slate-500 text-sm leading-relaxed font-normal">
-                The ethical and professional standards we carry into every installation and diagnostic repair task.
+                The standards we bring to every diagnosis, repair, and installation.
               </p>
             </div>
 
@@ -748,9 +737,9 @@ export default function About() {
           <div className="content-container space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Supported Ecosystem</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Brands We Sell & Support</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Brands We Carry &amp; Service</h2>
               <p className="text-slate-500 text-sm leading-relaxed font-normal">
-                We supply, install, and service hardware components from leading global manufacturers.
+                We supply, install, and service genuine equipment from leading global manufacturers.
               </p>
             </div>
 
@@ -792,10 +781,10 @@ export default function About() {
           <div className="bg-[#0f172a] rounded-2xl p-7 md:p-16 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12 shadow-2xl">
             <div className="relative z-10 space-y-6 max-w-xl text-left">
               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-                Looking for a Trusted Technology Partner?
+                Ready to Start Your Next Project?
               </h2>
               <p className="text-slate-300 text-sm leading-relaxed font-normal">
-                Whether you need desktop upgrades, structured cabling layout designs for your office, or custom smart CCTV configurations, our team is ready to help.
+                Whether you need a quick hardware upgrade, office network cabling, or a custom CCTV setup, we are here to help.
               </p>
               <div className="flex flex-wrap gap-2 pt-3">
                 <Link

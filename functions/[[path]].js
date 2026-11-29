@@ -41,23 +41,29 @@ export async function onRequest(context) {
     return env.ASSETS.fetch(indexUrl);
   };
 
-  // 3. Static valid routes -> serve root SPA shell
-  if (staticValidRoutes.has(normalizedPath)) {
-    return serveIndexHtml();
+  // 3. Resolve prerendered static HTML file for all known routes:
+  // e.g. '/' -> '/index.html', '/about' -> '/about/index.html', '/services/:slug' -> '/services/:slug/index.html'
+  let targetPrerenderPath = null;
+
+  if (normalizedPath === '/') {
+    targetPrerenderPath = '/index.html';
+  } else if (staticValidRoutes.has(normalizedPath)) {
+    targetPrerenderPath = `${normalizedPath}/index.html`;
+  } else if (normalizedPath.startsWith('/services/')) {
+    const slug = normalizedPath.slice('/services/'.length);
+    if (validServiceSlugs.has(slug)) {
+      targetPrerenderPath = `/services/${slug}/index.html`;
+    }
   }
 
-  // 4. Dynamic service route check: /services/:slug
-  if (normalizedPath.startsWith('/services/')) {
-    const slug = normalizedPath.slice('/services/'.length);
-
-    if (validServiceSlugs.has(slug)) {
-      const preRenderedUrl = new URL(`/services/${slug}/index.html`, request.url);
-      const preRenderedResponse = await env.ASSETS.fetch(preRenderedUrl);
-      if (preRenderedResponse && preRenderedResponse.status === 200) {
-        return preRenderedResponse;
-      }
-      return serveIndexHtml();
+  // 4. Serve prerendered static HTML if route is recognized
+  if (targetPrerenderPath) {
+    const preRenderedUrl = new URL(targetPrerenderPath, request.url);
+    const preRenderedResponse = await env.ASSETS.fetch(preRenderedUrl);
+    if (preRenderedResponse && preRenderedResponse.status === 200) {
+      return preRenderedResponse;
     }
+    return serveIndexHtml();
   }
 
   // 5. Invalid Route -> Serve 404.html with HTTP 404 status

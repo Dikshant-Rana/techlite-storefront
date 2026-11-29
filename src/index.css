@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&family=Pacifico&family=Roboto+Slab:wght@400;700&family=Rubik:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 @theme {
   --font-pacifico: "Pacifico", cursive;
   --font-slab: "Roboto Slab", serif;
@@ -50,7 +54,7 @@
   /* Fluid, centered container with screen-edge safety padding */
   .content-container {
     width: 100%;
-    max-width: 9999px;
+    max-width: 2200px;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1.5rem;

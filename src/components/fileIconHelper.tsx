@@ -1,13 +1,14 @@
+/* eslint-disable react-refresh/only-export-components */
 import React from 'react';
-import { 
-  Folder, 
-  File as FileIcon, 
-  FileText, 
+import {
+  Folder,
+  File as FileIcon,
+  FileText,
 
-  FileImage, 
-  FileVideo, 
-  FileAudio, 
-  FileSpreadsheet, 
+  FileImage,
+  FileVideo,
+  FileAudio,
+  FileSpreadsheet,
   Presentation,
   Archive,
   Disc,
@@ -72,7 +73,7 @@ const WhatsAppIcon = () => (
 
 const VSCodeIcon = () => (
   <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M1.385 5.86L15.358.106a1.144 1.144 0 0 1 1.547.78L22.615 12l-5.71 11.114a1.144 1.144 0 0 1-1.547.78L1.385 18.14a1.144 1.144 0 0 1-.685-1.045V6.905c0-.46.275-.875.685-1.045z" fill="#007ACC"/>
+    <path d="M1.385 5.86L15.358.106a1.144 1.144 0 0 1 1.547.78L22.615 12l-5.71 11.114a1.144 1.144 0 0 1-1.547.78L1.385 18.14a1.144 1.144 0 0 1-.685-1.045V6.905c0-.46.275-.875.685-1.045z" fill="#007ACC" />
   </svg>
 );
 
@@ -85,7 +86,7 @@ const NodejsIcon = () => (
 
 const PythonIcon = () => (
   <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 6H13V12H17V14H11V6Z" fill="#3776AB"/>
+    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 6H13V12H17V14H11V6Z" fill="#3776AB" />
   </svg>
 );
 

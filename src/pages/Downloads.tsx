@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import SEO from "../components/SEO";
 
-import { downloadsData } from '../data/downloadsData';
+import { downloadsData, type DownloadFolder, type DownloadFile } from '../data/downloadsData';
 import { getFileIcon } from '../components/fileIconHelper';
 
 export default function Downloads() {
@@ -28,16 +28,16 @@ export default function Downloads() {
   };
 
   // Recursively count files in current folder and all subfolders
-  const getFolderFileCount = (folder: any): number => {
+  const getFolderFileCount = (folder: DownloadFolder): number => {
     const directFiles = folder.files?.length || 0;
-    const nestedFiles = folder.subfolders?.reduce((acc: number, subfolder: any) => acc + getFolderFileCount(subfolder), 0) ?? 0;
+    const nestedFiles = folder.subfolders?.reduce((acc: number, subfolder: DownloadFolder) => acc + getFolderFileCount(subfolder), 0) ?? 0;
     return directFiles + nestedFiles;
   };
 
   const totalFiles = downloadsData.reduce((acc, folder) => acc + getFolderFileCount(folder), 0);
 
   // Recursive function to render rows flatly inside the existing top-level table
-  const renderTreeItems = (folder: any, path: string, depth = 0): ReactNode => {
+  const renderTreeItems = (folder: DownloadFolder, path: string, depth = 0): ReactNode => {
     const isOpen = !!expandedFolders[path];
 
     return (
@@ -48,7 +48,7 @@ export default function Downloads() {
           className="bg-slate-50/50 hover:bg-slate-50/80 transition cursor-pointer select-none border-b border-slate-100"
         >
           <td colSpan={4} className="py-4 px-6">
-            <div 
+            <div
               className="flex items-center justify-between"
               style={{ paddingLeft: depth > 0 ? `${depth * 1.5}rem` : '0' }}
             >
@@ -67,7 +67,7 @@ export default function Downloads() {
         </tr>
 
         {/* Files in Folder */}
-        {isOpen && folder.files?.map((file: any) => (
+        {isOpen && folder.files?.map((file: DownloadFile) => (
           <tr key={`${path}/${file.name}`} className="border-b border-slate-100 hover:bg-slate-50/30 transition group last:border-b-0">
             {/* Dynamic padding: 4rem (original pl-16) + depth indentation */}
             <td className="py-4 pr-6 sm:w-1/2" style={{ paddingLeft: `calc(4rem + ${depth * 1.5}rem)` }}>
@@ -105,19 +105,40 @@ export default function Downloads() {
         ))}
 
         {/* Subfolders Mapping (Recursion) */}
-        {isOpen && folder.subfolders?.map((subfolder: any) => 
+        {isOpen && folder.subfolders?.map((subfolder: DownloadFolder) =>
           renderTreeItems(subfolder, `${path}/${subfolder.name}`, depth + 1)
         )}
       </Fragment>
     );
   };
 
+  const downloadsSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://techlite.com.np/" },
+          { "@type": "ListItem", "position": 2, "name": "Downloads", "item": "https://techlite.com.np/downloads" }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://techlite.com.np/downloads#webpage",
+        "url": "https://techlite.com.np/downloads",
+        "name": "Download Center & Utility Tools | TechLite Groups",
+        "description": "Download verified software, printer drivers, utilities, browsers, and office applications from TechLite Groups download portal."
+      }
+    ]
+  };
+
   return (
     <>
       <SEO
-        title="Download Portal | TechLite Groups"
+        title="Download Center & Drivers Portal | TechLite Groups Hetauda"
         description="Download verified software, printer drivers, utilities, browsers, and office applications from TechLite Groups download portal."
         url="https://techlite.com.np/downloads"
+        schema={downloadsSchema}
       />
       <div className="font-sans text-slate-900 bg-white overflow-x-hidden">
 

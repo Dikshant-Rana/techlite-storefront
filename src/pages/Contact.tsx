@@ -56,12 +56,33 @@ export default function Contact() {
     }
   ];
 
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://techlite.com.np/" },
+          { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://techlite.com.np/contact" }
+        ]
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://techlite.com.np/contact#webpage",
+        "url": "https://techlite.com.np/contact",
+        "name": "Contact TechLite Groups in Hetauda",
+        "description": "Contact TechLite Groups in Hetauda for computer repair, laptop servicing, CCTV installation, network setup, printer servicing, and technical support."
+      }
+    ]
+  };
+
   return (
     <>
       <SEO
-        title="Contact Us | Techlite Groups"
-        description="Contact TechLite Groups in Hetauda for computer repair, CCTV installation, network setup, printer servicing, and technical support."
+        title="Contact TechLite Groups | IT Support & Computer Repair in Hetauda"
+        description="Contact TechLite Groups in Hetauda for computer repair, laptop servicing, CCTV installation, network setup, printer servicing, and technical support."
         url="https://techlite.com.np/contact"
+        schema={contactSchema}
       />
       <div className="font-sans text-slate-900 bg-white overflow-x-hidden">
 
@@ -285,9 +306,9 @@ export default function Contact() {
         <section className="bg-slate-50/50 py-20 border-y border-slate-100 ml-[calc(-50vw+50%)] mr-[calc(-50vw+50%)] w-screen">
           <div className="max-w-3xl mx-auto px-6 space-y-12">
             <div className="text-center space-y-3">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-100">
-                <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Contact FAQ</span>
-              </div>
+
+              <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Contact FAQ</span>
+
               <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Contact Frequently Asked Questions</h2>
               <p className="text-slate-500 text-sm leading-relaxed">
                 Find quick answers to common questions about getting in touch with us.
