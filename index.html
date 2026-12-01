@@ -33,6 +33,10 @@
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Hide static SEO prerender fallback when JS is enabled until React mounts -->
+    <script>document.documentElement.classList.add('js');</script>
+    <style>html.js #root[data-prerender="true"]{display:none}</style>
   </head>
   <body>
     <div id="root"></div>

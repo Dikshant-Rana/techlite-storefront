@@ -5,7 +5,11 @@ import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
 import App from "./App";
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root")!;
+rootElement.replaceChildren();
+rootElement.removeAttribute("data-prerender");
+
+createRoot(rootElement).render(
   <StrictMode>
     <HelmetProvider>
       <App />

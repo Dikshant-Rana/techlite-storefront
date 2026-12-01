@@ -285,7 +285,7 @@ for (const service of servicesData) {
     .join('');
 
   const fallbackBody = `
-  <div id="root">
+  <div id="root" data-prerender="true">
     ${headerNavHtml}
     <main style="padding:2.5rem 1.5rem; max-width:1100px; margin:0 auto; font-family:sans-serif;">
       <nav aria-label="Breadcrumb" style="font-size:0.875rem; color:#64748b; margin-bottom:1rem;">
@@ -588,7 +588,7 @@ for (const page of staticPages) {
   fs.mkdirSync(page.dir, { recursive: true });
 
   const fallbackBody = `
-  <div id="root">
+  <div id="root" data-prerender="true">
     ${headerNavHtml}
     <main style="padding:2.5rem 1.5rem; max-width:1100px; margin:0 auto; font-family:sans-serif;">
       ${page.body}
@@ -632,23 +632,23 @@ console.log('Generating build-time prerendered HTML for Homepage (/)...');
 const homeFaqs = [
   {
     question: "Where can I get reliable computer and laptop repair in Hetauda?",
-    answer: "TechLite Groups is located at School Road, Hetauda-4. We diagnose and repair laptops and desktop computers from Dell, HP, Lenovo, Acer, Asus, and Apple. Services include cracked screen replacements, battery fixing, overheating fan servicing, keyboard replacements, and motherboard troubleshooting."
+    answer: "You can visit TechLite Groups at School Road, Hetauda-4. We diagnose and repair laptops and desktops from Dell, HP, Lenovo, Acer, Asus, and Apple—including screen replacements, battery and keyboard fixes, fan servicing, and motherboard troubleshooting."
   },
   {
     question: "Do you provide CCTV camera installation and maintenance in Hetauda?",
-    answer: "Yes, we install high-definition CCTV security camera systems for homes, retail shops, offices, and warehouses across Hetauda and Makwanpur. Our systems include night vision cameras, DVR/NVR recorders, hard drives, neat wiring, and remote mobile viewing setup on your smartphone."
+    answer: "Yes, we install high-definition CCTV camera systems for homes, shops, offices, and warehouses across Hetauda and Makwanpur. Every setup includes night-vision cameras, DVR/NVR recorders, clean cabling, and mobile app configuration for remote viewing."
   },
   {
     question: "Can you help speed up my slow computer or laptop?",
-    answer: "Yes! In most cases, installing a high-speed Solid-State Drive (SSD) and expanding your RAM makes older laptops and desktops up to 10 times faster. We clone your operating system and files with zero data loss, completing standard SSD and RAM upgrades on the same day."
+    answer: "Yes. Upgrading to a Solid-State Drive (SSD) and adding RAM can make most older laptops and desktops dramatically faster. We clone your existing system and files safely with zero data loss, and standard upgrades are usually completed the same day."
   },
   {
     question: "What networking and router setup services do you offer in Hetauda?",
-    answer: "We provide complete home and office networking services, including Wi-Fi router setup, signal range extenders, structured LAN cabling, and smart mesh network configurations to eliminate dead zones in multi-story houses and office buildings."
+    answer: "We handle complete home and office networking, including Wi-Fi router setup, range extenders, structured LAN cabling, and mesh systems to eliminate dead zones in multi-story homes and offices."
   },
   {
     question: "Do your technicians visit on-site for office IT support?",
-    answer: "Yes. For corporate networks, CCTV cabling, printer maintenance, and multi-system setups, our certified technicians provide on-site service visits throughout Hetauda and surrounding areas."
+    answer: "Yes. Our technicians provide on-site visits across Hetauda and nearby areas for office networks, CCTV cabling, printer maintenance, and multi-computer setups."
   }
 ];
 
@@ -755,20 +755,20 @@ const homeFaqsHtml = homeFaqs
   .join('');
 
 const homeFallbackBody = `
-  <div id="root">
+  <div id="root" data-prerender="true">
     ${headerNavHtml}
     <main style="padding:2.5rem 1.5rem; max-width:1100px; margin:0 auto; font-family:sans-serif;">
       
       <!-- HERO SECTION -->
       <section style="margin-bottom:3.5rem;">
         <span style="font-size:0.75rem; font-weight:bold; color:#066291; text-transform:uppercase; letter-spacing:0.05em; background:#f0f9ff; padding:0.25rem 0.75rem; border-radius:9999px; border:1px solid #e0f2fe;">Serving Businesses, Organizations, Schools &amp; Homes</span>
-        <h1 style="font-size:2.5rem; font-weight:bold; color:#0f172a; margin:1rem 0; line-height:1.15;">Your Trusted <span style="color:#066291;">Technology</span> Partner</h1>
-        <p style="font-size:1.15rem; color:#475569; margin-bottom:1.5rem; line-height:1.6; max-width:48rem;">Your trusted specialist for professional computer &amp; laptop repair, CCTV security camera installation, router setup &amp; networking services, genuine hardware upgrades, and complete IT support.</p>
+        <h1 style="font-size:2.5rem; font-weight:bold; color:#0f172a; margin:1rem 0; line-height:1.15;">Reliable <span style="color:#066291;">Tech Repair, CCTV &amp; IT</span> Support</h1>
+        <p style="font-size:1.15rem; color:#475569; margin-bottom:1.5rem; line-height:1.6; max-width:48rem;">Trusted CCTV installations, fast computer &amp; printer repairs, and reliable networking backed by genuine hardware and local support.</p>
         
         <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:2rem;">
           <a href="/services" style="background:#066291; color:#fff; padding:0.75rem 1.5rem; border-radius:9999px; text-decoration:none; font-weight:bold; font-size:0.875rem;">Our Services &rarr;</a>
           <a href="/downloads" style="border:1px solid #066291; color:#066291; padding:0.75rem 1.5rem; border-radius:9999px; text-decoration:none; font-weight:bold; font-size:0.875rem;">Downloads</a>
-          <a href="tel:9801944800" style="border:1px solid #066291; color:#066291; padding:0.75rem 1.5rem; border-radius:9999px; text-decoration:none; font-weight:bold; font-size:0.875rem;">Call: +977 98019-44800</a>
+          <a href="tel:9801944800" style="border:1px solid #066291; color:#066291; padding:0.75rem 1.5rem; border-radius:9999px; text-decoration:none; font-weight:bold; font-size:0.875rem;">Call Us</a>
         </div>
 
         <!-- QUICK INTERNAL LINKS (HIGH PRIORITY INTERNAL LINKS) -->
@@ -777,28 +777,27 @@ const homeFallbackBody = `
           <a href="/services/laptop-desktop-printer-repair" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Printer Repair &amp; Maintenance</a>
           <a href="/services/cctv-installation-servicing" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">CCTV Installation &amp; Servicing</a>
           <a href="/services/computer-hardware-upgrades" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Hardware &amp; SSD Upgrades</a>
-          <a href="/services/router-setup-network-wiring" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Router Setup &amp; Networking Services</a>
+          <a href="/services/router-setup-network-wiring" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Router Setup &amp; Networking</a>
           <a href="/services/custom-pc-building" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Custom PC Building</a>
-          <a href="/services/data-recovery-software-installation" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Data Recovery &amp; Software Installation</a>
+          <a href="/services/data-recovery-software-installation" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Data Recovery &amp; Software</a>
           <a href="/products" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">IT &amp; Tech Products</a>
-          <a href="/downloads" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Software Drivers &amp; Utilities</a>
+          <a href="/downloads" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9999px; padding:0.4rem 0.9rem; font-size:0.8rem; font-weight:600; color:#334155; text-decoration:none;">Drivers &amp; Downloads</a>
         </nav>
       </section>
 
       <!-- WHO WE ARE SECTION -->
       <section style="margin-bottom:3.5rem; padding:2rem; background:#f8fafc; border-radius:1rem; border:1px solid #e2e8f0;">
         <span style="font-size:0.75rem; font-weight:bold; color:#066291; text-transform:uppercase; letter-spacing:0.05em;">Who We Are</span>
-        <h2 style="font-size:1.75rem; font-weight:bold; color:#0f172a; margin:0.5rem 0 1rem 0;">Reliable IT Services &amp; Computer Solutions</h2>
-        <p style="color:#475569; line-height:1.7; margin-bottom:1rem;">Located at School Road, Hetauda-4, TechLite Groups is a premier technology solutions provider in Makwanpur. We specialize in comprehensive IT services, including precision laptop repair, desktop computer troubleshooting, structured networking services, and CCTV camera installations.</p>
-        <p style="color:#475569; line-height:1.7; margin-bottom:1.5rem;">Whether you need a quick hardware repair for your personal laptop or full-scale network infrastructure deployment for your office, school, or retail shop, our certified technicians bring over a decade of hands-on expertise to solve your technical challenges with genuine parts and guaranteed service.</p>
-        <a href="/about" style="color:#066291; font-weight:bold; text-decoration:none;">Learn About Us &rarr;</a>
+        <h2 style="font-size:1.75rem; font-weight:bold; color:#0f172a; margin:0.5rem 0 1rem 0;">Experience You Can Rely On</h2>
+        <p style="color:#475569; line-height:1.7; margin-bottom:1.5rem;">Techlite Groups is a professional technology and IT solutions provider specializing in reliable, fast, and secure tech repair, CCTV installation, and IT support. We provide customized technical services and genuine hardware designed to help businesses, organizations, schools, and homes keep their systems running smoothly and safely.</p>
+        <a href="/about" style="color:#066291; font-weight:bold; text-decoration:none;">Read More &rarr;</a>
       </section>
 
       <!-- SERVICES SECTION -->
       <section style="margin-bottom:3.5rem;">
         <span style="font-size:0.75rem; font-weight:bold; color:#066291; text-transform:uppercase; letter-spacing:0.05em;">What We Offer</span>
-        <h2 style="font-size:1.75rem; font-weight:bold; color:#0f172a; margin:0.5rem 0 0.5rem 0;">Professional IT &amp; Computer Repair Services</h2>
-        <p style="color:#475569; line-height:1.6; margin-bottom:1.5rem;">From laptop &amp; desktop repairs to CCTV surveillance and network cabling, explore our specialized IT services designed for businesses and home users.</p>
+        <h2 style="font-size:1.75rem; font-weight:bold; color:#0f172a; margin:0.5rem 0 0.5rem 0;">Repairs, Upgrades &amp; Installations</h2>
+        <p style="color:#475569; line-height:1.6; margin-bottom:1.5rem;">Explore our core services—from computer repairs and hardware upgrades to CCTV surveillance and network cabling—tailored for both home and business needs.</p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;">
           ${homeServicesListHtml}
         </div>
@@ -807,13 +806,13 @@ const homeFallbackBody = `
       <!-- DOWNLOADS & PRODUCTS HIGHLIGHT -->
       <section style="margin-bottom:3.5rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;">
         <div style="border:1px solid #e2e8f0; padding:2rem; border-radius:1rem; background:#fff;">
-          <h2 style="font-size:1.5rem; font-weight:bold; color:#0f172a; margin-bottom:0.75rem;">Software &amp; Resource Library</h2>
-          <p style="color:#475569; line-height:1.6; margin-bottom:1.25rem;">Download essential CCTV viewing software, printer drivers, Windows utilities, and office application installers tested and verified by our technicians.</p>
+          <h2 style="font-size:1.5rem; font-weight:bold; color:#0f172a; margin-bottom:0.75rem;">Software &amp; Driver Library</h2>
+          <p style="color:#475569; line-height:1.6; margin-bottom:1.25rem;">Access verified drivers, utilities, and essential software to keep your computers, printers, and CCTV systems running smoothly.</p>
           <a href="/downloads" style="color:#066291; font-weight:bold; text-decoration:none;">Browse Download Center &rarr;</a>
         </div>
         <div style="border:1px solid #e2e8f0; padding:2rem; border-radius:1rem; background:#fff;">
-          <h2 style="font-size:1.5rem; font-weight:bold; color:#0f172a; margin-bottom:0.75rem;">Technology Products</h2>
-          <p style="color:#475569; line-height:1.6; margin-bottom:1.25rem;">We sell genuine laptops, custom desktop PCs, printers, Dahua CCTV systems, Wi-Fi routers, and authentic accessories with official brand warranty.</p>
+          <h2 style="font-size:1.5rem; font-weight:bold; color:#0f172a; margin-bottom:0.75rem;">Products &amp; Hardware</h2>
+          <p style="color:#475569; line-height:1.6; margin-bottom:1.25rem;">Genuine hardware and accessories from leading brands, backed by official warranty support.</p>
           <a href="/products" style="color:#066291; font-weight:bold; text-decoration:none;">View All Products &rarr;</a>
         </div>
       </section>
@@ -822,28 +821,28 @@ const homeFallbackBody = `
       <section style="margin-bottom:3.5rem;">
         <h2 style="font-size:1.75rem; font-weight:bold; color:#0f172a; margin-bottom:1rem;">How We Work</h2>
         <ol style="padding-left:1.5rem; line-height:1.8; color:#334155;">
-          <li><strong>Contact Us:</strong> Call, email, or visit our store at School Road, Hetauda-4 to explain your technical problem.</li>
-          <li><strong>Device Inspection:</strong> Thorough hardware diagnostics to identify the root cause accurately.</li>
-          <li><strong>Clear Quotation:</strong> Transparent estimate with no hidden costs before any work starts.</li>
-          <li><strong>Expert Repair &amp; Setup:</strong> Professional servicing using genuine components and precision tools.</li>
-          <li><strong>Quality Testing &amp; Delivery:</strong> Rigorous pre-delivery checks with our warranty guarantee.</li>
+          <li><strong>Contact Us:</strong> Reach out by phone, email, or walk into our office. Tell us your issue and we'll schedule a visit or pickup.</li>
+          <li><strong>Device Inspection:</strong> Our technicians perform a thorough diagnostic to identify the root cause of the problem.</li>
+          <li><strong>Solution &amp; Quotation:</strong> We provide a clear, transparent quote before beginning any repair or installation work.</li>
+          <li><strong>Repair or Installation:</strong> Work begins using genuine parts and professional tools. You'll be updated throughout the process.</li>
+          <li><strong>Testing &amp; Delivery:</strong> We rigorously test before handover. Your device is returned working perfectly, with a service warranty.</li>
         </ol>
       </section>
 
       <!-- FAQS -->
       <section style="margin-bottom:3.5rem;">
-        <span style="font-size:0.75rem; font-weight:bold; color:#066291; text-transform:uppercase; letter-spacing:0.05em;">IT Support FAQ</span>
-        <h2 style="font-size:1.75rem; font-weight:bold; color:#0f172a; margin:0.5rem 0 1.5rem 0;">Frequently Asked Questions About Our IT Services</h2>
+        <span style="font-size:0.75rem; font-weight:bold; color:#066291; text-transform:uppercase; letter-spacing:0.05em;">FAQ'S</span>
+        <h2 style="font-size:1.75rem; font-weight:bold; color:#0f172a; margin:0.5rem 0 1.5rem 0;">Frequently Asked Questions</h2>
         ${homeFaqsHtml}
       </section>
 
       <!-- CONTACT CTA -->
       <section style="padding:2.5rem; background:#0f172a; border-radius:1rem; color:#fff;">
-        <h2 style="font-size:1.75rem; font-weight:bold; color:#fff; margin-bottom:0.75rem;">Need Professional Technical Support?</h2>
-        <p style="color:#cbd5e1; line-height:1.6; margin-bottom:1.5rem;">Our certified technicians in Hetauda are ready to help with laptop repair, network cabling, CCTV camera installation, and hardware upgrades.</p>
+        <h2 style="font-size:1.75rem; font-weight:bold; color:#fff; margin-bottom:0.75rem;">Need Expert Tech Support?</h2>
+        <p style="color:#cbd5e1; line-height:1.6; margin-bottom:1.5rem;">Our technicians are ready to help with urgent repairs, scheduled maintenance, or new installations. Get in touch for fast, reliable support.</p>
         <p style="color:#cbd5e1; margin-bottom:0.5rem;"><strong>Location:</strong> School Road, Hetauda-4, Makwanpur, Nepal</p>
         <p style="color:#cbd5e1; margin-bottom:1.5rem;"><strong>Phone:</strong> <a href="tel:+9779801944800" style="color:#38bdf8; text-decoration:none;">+977 98019-44800</a> | <strong>Email:</strong> <a href="mailto:techlitegroups@gmail.com" style="color:#38bdf8; text-decoration:none;">techlitegroups@gmail.com</a></p>
-        <a href="/contact" style="background:#066291; color:#fff; padding:0.75rem 1.75rem; border-radius:9999px; text-decoration:none; font-weight:bold; display:inline-block;">Contact Us &rarr;</a>
+        <a href="/contact" style="background:#066291; color:#fff; padding:0.75rem 1.75rem; border-radius:9999px; text-decoration:none; font-weight:bold; display:inline-block;">Our Services &rarr;</a>
       </section>
     </main>
     ${footerNavHtml}
@@ -854,7 +853,7 @@ homeHtml = homeHtml.replace('<div id="root"></div>', homeFallbackBody);
 const homeSchemaScript = `  <script type="application/ld+json">${JSON.stringify(homeSchema)}</script>\n  </head>`;
 homeHtml = homeHtml.replace('</head>', homeSchemaScript);
 
-runAssertions('Homepage (/)', homeHtml, null, 'Your Trusted <span style="color:#066291;">Technology</span> Partner');
+runAssertions('Homepage (/)', homeHtml, null, 'Reliable <span style="color:#066291;">Tech Repair, CCTV &amp; IT</span> Support');
 
 fs.writeFileSync(templatePath, homeHtml, 'utf-8');
 console.log('✓ Prerendered & validated: Homepage (/) -> dist/index.html');

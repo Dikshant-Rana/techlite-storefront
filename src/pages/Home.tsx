@@ -508,7 +508,7 @@ export default function Home() {
             {/* Right Content */}
             <div className="space-y-6">
               <span className="text-[10px] font-bold tracking-widest text-[#066291] uppercase">Who We Are</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Experience You Can Rely On</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Your Local Tech Specialists</h2>
               <div className="space-y-3 text-slate-600 text-base leading-relaxed">
                 <p>
                   Techlite Groups is a professional technology and IT solutions provider specializing in reliable, fast, and secure tech repair, CCTV installation, and IT support. We provide customized technical services and genuine hardware designed to help businesses, organizations, schools, and homes keep their systems running smoothly and safely.
@@ -528,7 +528,7 @@ export default function Home() {
             <div className="flex flex-col md:flex-row justify-between md:items-end gap-4 border-b border-transparent pb-2">
               <div>
                 <span className="text-[10px] uppercase tracking-widest font-bold text-[#066291]">What We Offer</span>
-                <h2 className="text-3xl font-bold tracking-tight mt-1 md:text-4xl">Repairs, Upgrades &amp; Installations</h2>
+                <h2 className="text-3xl font-bold tracking-tight mt-1">Repairs, Upgrades &amp; Installations</h2>
                 <p className="text-slate-500 text-base leading-relaxed max-w-2xl mt-2">
                   Explore our core services—from computer repairs and hardware upgrades to CCTV surveillance and network cabling—tailored for both home and business needs.
                 </p>
@@ -628,7 +628,7 @@ export default function Home() {
           <div className="content-container space-y-12">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Shop With Us</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Products &amp; Hardware</h2>
+              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Products &amp; Hardware</h2>
               <p className="text-slate-500 text-base leading-relaxed">
                 Genuine hardware and accessories from leading brands, backed by official warranty support.
               </p>
@@ -669,7 +669,7 @@ export default function Home() {
 
               <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Our Process</span>
 
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight ">How We Work</h2>
+              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">How We Work</h2>
               <p className="text-slate-500 text-base leading-relaxed">
                 A clear, transparent process so you know exactly what to expect.
               </p>
@@ -707,7 +707,7 @@ export default function Home() {
 
               <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Our Experts</span>
 
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Meet Our Technical Team</h2>
+              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Meet Our Technical Team</h2>
               <p className="text-slate-500 text-base leading-relaxed">
                 Skilled, certified technicians dedicated to delivering exceptional service.
               </p>
@@ -925,7 +925,7 @@ export default function Home() {
 
               <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">Customers Feedback</span>
 
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Client Feedback</h2>
+              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Client Feedback</h2>
               <p className="text-slate-500 text-sm leading-relaxed">
                 Hear from clients who rely on Techlite Groups for their computers, networks, and security systems.
               </p>
@@ -1001,7 +1001,7 @@ export default function Home() {
 
               <span className="text-[10px] font-bold text-[#066291] uppercase tracking-wider">FAQ'S</span>
 
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
                 Frequently Asked Questions
               </h2>
               <p className="text-slate-500 text-sm leading-relaxed">
